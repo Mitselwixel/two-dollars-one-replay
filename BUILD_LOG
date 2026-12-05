@@ -53,4 +53,11 @@ dengan server karena versi Node berbeda — skornya yang penting.)
   sesuai instruksi (entry gratis, paper trading, downside capped).
 
 ## Commit
-(diisi setelah push + verifikasi gh api)
+- SHA: 08b8cbff93ba9661ebf9b58040cea84a5dc7ebee (push 6 Des ~00:16 WIB)
+- Pesan: "Rebuild fresh pasca-pembukaan: strategi late-stage longgar, stake 0,05 SOL,
+  TP10/SL6, hold 12 mnt (grade-local dev -0,180 SOL, 107 coin, guardrails terpenuhi)"
+- Verifikasi gh api: commit live, 7 file (.makefun/owner.json, BUILD_LOG, README.md,
+  main.ts, strategy.ts, tools/sim.ts, vendor/makefun-bot.ts).
+- About repo (gh api): description menyebut make.fun ✓, homepage bounty ✓,
+  topics mengandung makefun ✓, public ✓, dibuat 2026-12-05T16:12:13Z (pasca-buka) ✓.
+- TIDAK bundle, TIDAK submit — itu dilakukan top-level setelah worker kembali.
