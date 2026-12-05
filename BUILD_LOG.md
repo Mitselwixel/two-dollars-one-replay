@@ -75,7 +75,26 @@ of pump.fun data recorded after close. Built 5 Dec 2026, ~22:36–23:30 WIB.
   `tools/sweep*.sh` — parameter sweeps (results in /tmp, not shipped).
 - `README.md`, `BUILD_LOG.md` (this file), `LICENSE` (MIT).
 
-## Verification (to be filled after grade-local)
+## Verification (grade-local, process driver, worktree @b7d30a3c93aa)
 
-- grade-local (process driver): pending.
-- Determinism (two grade-local runs, identical action_log_sha256): pending.
+Run twice, 5 Dec 2026 ~23:20 WIB; both runs identical:
+
+- net PnL **−0.066632 SOL** (return −0.67%, 90% interval −0.173 .. +0.055)
+- 596 fills over 123 coins, 123 round trips, win rate 10.6%, max drawdown 0.996%
+- fees 0.101 SOL curve + 0.064 SOL tx (at 2x fees: −0.110 SOL)
+- top coins: 3 coins made 64% of the gains; without them net PnL is −0.16 SOL
+- guardrails MET: 106 coins hold a round trip >= 0.01 SOL (needs >=20),
+  drawdown ok; 0 rejected orders, 16 failed tx
+- determinism: **action_log_sha256 84607f351755f767a5317cb63d3061e29a87610ca95ebc3068f1acccd23bb4f8
+  identical in both runs**; L1 regrade reproduced byte for byte
+- result_sha256 db54a23e28a5780d48f9933617ff6d631ac4468c12a2b869d0fdf7f2a84493ec
+  (differs from the server's by construction: local node v24 vs the server
+  grader's v26; the entry itself runs in the pinned node22 image)
+
+Stress test (--stress 20, block surrogates of the dev window): median −0.13,
+p10 −0.21, p90 −0.11 SOL; 20 of 20 copies lost money; the dev score is above
+19 of 20 copies. Honest read: the dev window was a slightly lucky draw; the
+typical final-window outcome is a small loss (~−0.13 SOL), and a positive
+result needs a slow completer or a 3–7x runner in the 6h window. The entry
+is still worth submitting: downside is capped, the guardrails are met with a
+wide margin, and the tail is the only way anyone wins this bounty.
